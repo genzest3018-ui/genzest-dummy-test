@@ -1,0 +1,39 @@
+GENZEST | BLOOMCART FICTIONAL PROJECT
+
+01 · Company onboarding
+25–35 min
+Read the stakeholder brief and define the business problem.
+Deliverable: problem statement, scope, stakeholders and success criteria.
+Your work:
+________________________
+
+02 · Data investigation
+45–65 min
+Download the 60-order dataset. In Excel calculate average total time, SLA compliance (24 hours or less), and average inventory time by warehouse. Create a pivot table and chart.
+Deliverable: analysis workbook and three evidence-based observations.
+Your work:
+________________________
+
+03 · Process & root cause
+35–50 min
+Map the four sequential stages. Separate measured bottlenecks from unverified causes. Use a five-whys analysis and identify evidence needed to validate each hypothesis.
+Deliverable: current-state process map and hypothesis log.
+Your work:
+________________________
+
+04 · Requirements & options
+40–55 min
+Compare inventory synchronization, approval redesign and staffing changes. Document functional requirements, acceptance criteria, risks and trade-offs.
+Deliverable: prioritized requirements and option comparison.
+Your work:
+________________________
+
+05 · Management presentation
+35–55 min
+Prepare a five-slide presentation: problem, evidence, root cause hypotheses, recommendation, implementation and KPI monitoring.
+Deliverable: presentation and executive memo.
+Your work:
+________________________
+
+Excel guidance: AVERAGE total hours; COUNTIF(total range,"<=24")/COUNT(total range); pivot rows Warehouse, values average Inventory_hours. Do not infer causation from averages.
+Self-review: calculations / evidence / requirements / feasibility / KPIs (1–4 each).
