@@ -1,9 +1,25 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/company/:slug", "destination": "/company/:slug.html" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/disclaimer", "destination": "/disclaimer.html" }
+    {
+      "source": "/simulations/business-analyst",
+      "destination": "/business-analyst"
+    },
+    {
+      "source": "/login",
+      "destination": "/student"
+    },
+    {
+      "source": "/virtual-office",
+      "destination": "/office"
+    },
+    {
+      "source": "/company/:slug",
+      "destination": "/company/:slug"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/disclaimer"
+    }
   ]
 }
