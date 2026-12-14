@@ -41,10 +41,27 @@ module.exports = async function payment(req, res) {
   try {
     const key = process.env.RAZORPAY_KEY_ID;
     const secret = process.env.RAZORPAY_KEY_SECRET;
-    const live = process.env.VERCEL_ENV === 'production' && process.env.GENZEST_LIVE === 'true';
+    const environment = process.env.VERCEL_ENV;
+    const liveFlag = process.env.GENZEST_LIVE;
+    const live = environment === 'production' && liveFlag === 'true';
     const mode = live ? 'live' : 'test';
-    if (!key?.startsWith('rzp_' + mode + '_') || !secret || !process.env.SUPABASE_SERVER_KEY) {
-      fail(503, 'Checkout setup incomplete for ' + mode + ' mode.');
+    const issues = [];
+    for (const name of ['RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET', 'SUPABASE_SERVER_KEY']) {
+      const value = process.env[name];
+      if (!value?.trim()) issues.push(name + ' missing or empty');
+      else if (value.trim() !== value) issues.push(name + ' has extra whitespace');
+    }
+    if (liveFlag !== undefined && !['true', 'false'].includes(liveFlag)) {
+      issues.push('GENZEST_LIVE must be true or false');
+    }
+    if (key && !key.startsWith('rzp_' + mode + '_')) {
+      issues.push('RAZORPAY_KEY_ID must start with rzp_' + mode + '_ for this deployment');
+      if (key.startsWith('rzp_live_') && liveFlag !== 'true') issues.push('GENZEST_LIVE is not true');
+      if (key.startsWith('rzp_live_') && environment !== 'production') issues.push('Live keys require VERCEL_ENV=production');
+    }
+    if (issues.length) {
+      console.error('[GenZest checkout]', mode, issues.join(' | '));
+      fail(503, 'Checkout setup incomplete for ' + mode + ' mode. Check Vercel runtime logs.');
     }
     const authorization = req.headers.authorization || '';
     if (!authorization.startsWith('Bearer ')) fail(401, 'Sign in first.');
@@ -125,4 +142,5 @@ module.exports = async function payment(req, res) {
     return res.status(error.status || 502).json({ error: error.status ? error.message : 'Connection error. Check payment status before retrying.' });
   }
 };
+
 
