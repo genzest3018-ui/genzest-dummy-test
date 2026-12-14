@@ -8,11 +8,22 @@ function fail(status, message) {
   throw Object.assign(new Error(message), { status });
 }
 
+async function reportFailure(response, stage, message) {
+  const body = await response.json().catch(() => null);
+  const code = body?.code || body?.error?.code;
+  const known = ['PGRST205', 'PGRST204', 'PGRST301', 'PGRST106', '42501', '42703',
+    '42P01', '23505', '23503', '23514', 'BAD_REQUEST_ERROR', 'SERVER_ERROR', 'GATEWAY_ERROR'];
+  const detail = known.includes(code) ? '_' + code : '';
+  const ref = stage + '_' + response.status + detail;
+  console.error('[GenZest checkout]', ref);
+  fail(502, message + ' [' + ref + ']');
+}
+
 async function request(url, options, message) {
   const response = await fetch(url, { ...options, signal: AbortSignal.timeout(8000) });
   if (!response.ok) {
-    console.error(message, response.status);
-    fail(502, message);
+    const stage = url.startsWith(database + '/') ? 'DB_' + options.method : 'RAZORPAY_' + options.method;
+    await reportFailure(response, stage, message);
   }
   return response.status === 204 ? null : response.json();
 }
@@ -131,7 +142,7 @@ module.exports = async function payment(req, res) {
         method: 'POST', headers, signal: AbortSignal.timeout(8000),
         body: JSON.stringify({ user_id: user.id, product, mode, order_id: order.id })
       });
-      if (!insert.ok) fail(502, 'Unable to save order. Check database configuration.');
+      if (!insert.ok) await reportFailure(insert, 'DB_INSERT', 'Unable to save order.');
       [current] = await db(scope + '&select=order_id,payment_id');
       if (!current) fail(502, 'Order could not be loaded.');
       if (current.payment_id) return access();
@@ -142,5 +153,6 @@ module.exports = async function payment(req, res) {
     return res.status(error.status || 502).json({ error: error.status ? error.message : 'Connection error. Check payment status before retrying.' });
   }
 };
+
 
 
