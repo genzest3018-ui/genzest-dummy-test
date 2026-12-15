@@ -53,7 +53,7 @@ module.exports = async function payment(req, res) {
     const key = process.env.RAZORPAY_KEY_ID;
     const secret = process.env.RAZORPAY_KEY_SECRET;
     const environment = process.env.VERCEL_ENV;
-    const liveFlag = process.env.GENZEST_LIVE;
+    const liveFlag = process.env.GENZEST_LIVE?.trim();
     const live = environment === 'production' && liveFlag === 'true';
     const mode = live ? 'live' : 'test';
     const issues = [];
