@@ -33,3 +33,6 @@ html.gz-view-transition::view-transition-new(root){z-index:2;animation:gz-theme-
 @media(max-width:600px){.gz-theme{padding:3px;gap:2px}.gz-theme button{padding:6px 9px!important;min-height:32px;font-size:11px!important}header:has(.gz-theme){gap:10px}}
 @media(prefers-reduced-motion:reduce){html[data-theme-ready] *{transition:none!important}html::view-transition-old(root),html::view-transition-new(root){animation:none!important}}
 @media print{.gz-theme{display:none!important}html,body{background:white!important;color:black!important}}
+
+/* Preserve consent-panel readability in each reading mode. */
+html:is([data-theme="dark"],[data-theme="eye"]) #gz-consent{background:var(--gz-card)!important;color:var(--gz-text)!important;border-color:var(--gz-border)!important}html:is([data-theme="dark"],[data-theme="eye"]) #gz-consent :is(div,p,span){color:var(--gz-text)!important}html:is([data-theme="dark"],[data-theme="eye"]) #gz-consent a{color:var(--gz-link)!important;text-decoration:underline}
